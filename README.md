@@ -19,7 +19,7 @@ COMP10013 Dynamic Web Technologies – Coursework 01 (2026/27).
 | Installable PWA (manifest + service worker) | Configured, to be tested on a phone |
 | Campus map with a marker and popup for every report (Leaflet + OpenStreetMap) | Done |
 | Correct the position by dragging the marker, or tap the map when GPS is unavailable | Done |
-| Animated cartoon markers for open problems | Planned |
+| Original cartoon icon for every category; open problems have an animated map marker | Done |
 | Extension: password-protected facilities staff mode | Planned – after the core is complete |
 
 ## Tech stack
@@ -87,7 +87,7 @@ npm run lint
 
 1. **Create a report.** Open **New report**. The app looks up your position straight away and shows it on a small map. If the marker is not in exactly the right place, drag it there. Tap **Take photo**, photograph the problem, then **Use this photo**. Choose the type of problem, describe it, optionally add a location note such as "Left of the library entrance", and tap **Save report**.
 2. **View reports in a list.** **My reports** lists all reports, newest first. Use **All / Needs repair / Resolved** to filter. Tap a report to see the photo, the position and the dates.
-3. **View reports on the map.** **Map** shows every report that has a position. Problems that still need repair have a red marker; resolved ones have a grey marker with a tick. Tap a marker for a summary, then **View report**. From a report, **Show on map** opens the map centred on it.
+3. **View reports on the map.** **Map** shows every report that has a position. Each marker shows the cartoon icon of its category. Problems that still need repair have a red marker that bounces gently; resolved ones have a still, grey marker with a tick. The animation stops when the device is set to reduce motion. Tap a marker for a summary, then **View report**. From a report, **Show on map** opens the map centred on it.
 4. **Update a report.** On the details screen, tap **Mark as resolved** when the problem has been fixed (or **Reopen report**), or **Edit report** to change the text, the category, the photo or the position.
 5. **Delete a report.** On the details screen, tap **Delete report** and confirm. The photo and the map marker are removed with it.
 
@@ -102,14 +102,15 @@ src/
   main.jsx                     entry point, mounts <App />
   App.jsx                      app shell and screen switching (view state)
   index.css, App.css           design tokens and component styles
+  assets/icons/                original SVG icons, one per problem category
   db.js                        Dexie database and all CRUD functions
-  constants/categories.js      problem categories and status values
+  constants/categories.js      problem categories (label and icon) and status values
   constants/map.js             map centre, zoom levels and tile source
   hooks/useGeolocation.js      custom hook around the Geolocation API
   hooks/useOnlineStatus.js     custom hook: is the device online?
   utils/image.js               read and resize photos
   utils/format.js              date, coordinate and map-link formatting
-  utils/mapIcons.js            map markers built with Leaflet divIcon
+  utils/mapIcons.js            animated map markers built with Leaflet divIcon
   components/
     BottomNav.jsx              bottom tab bar
     ReportForm.jsx             form shared by New report and Edit report
@@ -118,6 +119,7 @@ src/
     PositionMap.jsx            small map in the form: drag or tap to correct the position
     ReportCard.jsx             one report in the list
     StatusBadge.jsx            "Needs repair" / "Resolved" label
+    CategoryIcon.jsx           cartoon icon of a problem category
     Modal.jsx, ConfirmDialog.jsx   dialogs built on the native <dialog> element
   pages/
     ReportListPage.jsx         Read: list and filter
@@ -152,4 +154,4 @@ A report and its photo are created, updated and deleted inside one Dexie transac
 
 ## References and acknowledgements
 
-Third-party libraries are listed under Tech stack. Maps are drawn with Leaflet. Map data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors; the tiles are loaded from the OpenStreetMap tile server under its [tile usage policy](https://operations.osmfoundation.org/policies/tiles/).
+Third-party libraries are listed under Tech stack. The category icons in `src/assets/icons` were drawn for this project. Maps are drawn with Leaflet. Map data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors; the tiles are loaded from the OpenStreetMap tile server under its [tile usage policy](https://operations.osmfoundation.org/policies/tiles/).

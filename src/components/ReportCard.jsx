@@ -1,3 +1,4 @@
+import CategoryIcon from './CategoryIcon.jsx'
 import StatusBadge from './StatusBadge.jsx'
 import { getCategory } from '../constants/categories.js'
 import { formatDateTime } from '../utils/format.js'
@@ -11,8 +12,8 @@ export default function ReportCard({ report, onOpen }) {
       {report.thumbnail ? (
         <img src={report.thumbnail} alt="" className="report-card__thumbnail" />
       ) : (
-        <span className="report-card__thumbnail report-card__thumbnail--empty" aria-hidden="true">
-          {category.emoji}
+        <span className="report-card__thumbnail report-card__thumbnail--empty">
+          <CategoryIcon categoryId={report.category} size={44} />
         </span>
       )}
 

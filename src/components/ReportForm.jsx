@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import CameraCapture from './CameraCapture.jsx'
+import CategoryIcon from './CategoryIcon.jsx'
 import LocationField from './LocationField.jsx'
 import { CATEGORIES } from '../constants/categories.js'
 import { useGeolocation } from '../hooks/useGeolocation.js'
@@ -146,9 +147,7 @@ export default function ReportForm({
                       clearError('category')
                     }}
                   />
-                  <span className="category-option__emoji" aria-hidden="true">
-                    {option.emoji}
-                  </span>
+                  <CategoryIcon categoryId={option.id} size={36} />
                   <span>{option.label}</span>
                 </label>
               ))}

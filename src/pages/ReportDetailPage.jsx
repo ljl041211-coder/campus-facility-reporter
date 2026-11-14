@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
+import CategoryIcon from '../components/CategoryIcon.jsx'
 import ConfirmDialog from '../components/ConfirmDialog.jsx'
 import StatusBadge from '../components/StatusBadge.jsx'
 import { getCategory, STATUS } from '../constants/categories.js'
@@ -49,7 +50,8 @@ export default function ReportDetailPage({ reportId, onEdit, onDeleted, onShowOn
 
       <header className="report-detail__header">
         <h2 className="report-detail__title">
-          <span aria-hidden="true">{category.emoji}</span> {category.label}
+          <CategoryIcon categoryId={report.category} size={32} />
+          {category.label}
         </h2>
         <StatusBadge status={report.status} />
       </header>

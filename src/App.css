@@ -267,7 +267,6 @@
 .report-card__thumbnail--empty {
   display: grid;
   place-items: center;
-  font-size: 2rem;
   background-color: var(--color-primary-soft);
 }
 
@@ -404,8 +403,9 @@ textarea:focus {
   opacity: 0;
 }
 
-.category-option__emoji {
-  font-size: 1.5rem;
+.category-icon {
+  flex: none;
+  vertical-align: middle;
 }
 
 /* The chosen option gets a thicker coloured border, bold text and a tick. */
@@ -445,6 +445,9 @@ textarea:focus {
 }
 
 .report-detail__title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
   font-size: 1.25rem;
 }
 
@@ -581,14 +584,20 @@ textarea:focus {
   font-size: 0.75rem;
 }
 
-/* Markers: a white pin with a coloured outline and the category emoji inside.
-   Leaflet positions the outer .map-pin element; these rules draw the shape. */
+/* Markers: a white pin with a coloured outline and the category's cartoon icon inside.
+   Leaflet positions the outer .map-pin element with a CSS transform, so every
+   animation below is applied to an inner element instead. */
+.map-pin__body {
+  position: absolute;
+  inset: 0;
+}
+
 .map-pin__shape {
   position: absolute;
   top: 2px;
   left: 4px;
-  width: 32px;
-  height: 32px;
+  width: 36px;
+  height: 36px;
   border: 3px solid var(--color-open);
   border-radius: 50% 50% 50% 0;
   background-color: #ffffff;
@@ -596,26 +605,64 @@ textarea:focus {
   transform: rotate(-45deg);
 }
 
-.map-pin__emoji {
+.map-pin__icon {
   position: absolute;
-  top: 2px;
-  left: 4px;
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  font-size: 17px;
-  line-height: 1;
+  top: 8px;
+  left: 10px;
+  width: 24px;
+  height: 24px;
 }
 
-/* Resolved reports: grey and muted, plus a tick so the difference is not colour alone. */
+/* Open reports: the pin bounces gently and a ring spreads out from its tip. */
+.map-pin--open .map-pin__body {
+  animation: pin-bounce 1.6s ease-in-out infinite;
+}
+
+.map-pin__ring {
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  width: 16px;
+  height: 8px;
+  margin-left: -8px;
+  border: 2px solid var(--color-open);
+  border-radius: 50%;
+  opacity: 0;
+}
+
+.map-pin--open .map-pin__ring {
+  animation: pin-ring 1.6s ease-out infinite;
+}
+
+@keyframes pin-bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes pin-ring {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.4);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}
+
+/* Resolved reports: grey, muted and still, plus a tick so the difference is not colour alone. */
 .map-pin--resolved .map-pin__shape {
   border-color: #6f7975;
   background-color: #eef0ee;
 }
 
-.map-pin--resolved .map-pin__emoji {
-  opacity: 0.7;
+.map-pin--resolved .map-pin__icon {
+  opacity: 0.65;
   filter: grayscale(1);
 }
 
@@ -644,10 +691,10 @@ textarea:focus {
 
 .map-pin__dot {
   position: absolute;
-  top: 13px;
-  left: 15px;
-  width: 10px;
-  height: 10px;
+  top: 14px;
+  left: 16px;
+  width: 12px;
+  height: 12px;
   border-radius: 50%;
   background-color: #ffffff;
 }

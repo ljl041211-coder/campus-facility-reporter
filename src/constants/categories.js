@@ -1,11 +1,19 @@
+import accessibilityIcon from '../assets/icons/accessibility.svg'
+import furnitureIcon from '../assets/icons/furniture.svg'
+import lightingIcon from '../assets/icons/lighting.svg'
+import otherIcon from '../assets/icons/other.svg'
+import pavementIcon from '../assets/icons/pavement.svg'
+import safetyIcon from '../assets/icons/safety.svg'
+import wasteIcon from '../assets/icons/waste.svg'
 
+// `icon` is the address of an original SVG drawing in src/assets/icons.
 export const CATEGORIES = [
-  { id: 'lighting', label: 'Broken street light', emoji: '💡' },
-  { id: 'pavement', label: 'Damaged pavement', emoji: '🚧' },
-  { id: 'waste', label: 'Overflowing bin', emoji: '🗑️' },
-  { id: 'furniture', label: 'Damaged seating or facility', emoji: '🪑' },
-  { id: 'safety', label: 'Road safety hazard', emoji: '⚠️' },
-  { id: 'accessibility', label: 'Blocked accessible ramp', emoji: '♿' },
+  { id: 'lighting', label: 'Broken street light', icon: lightingIcon },
+  { id: 'pavement', label: 'Damaged pavement', icon: pavementIcon },
+  { id: 'waste', label: 'Overflowing bin', icon: wasteIcon },
+  { id: 'furniture', label: 'Damaged seating or facility', icon: furnitureIcon },
+  { id: 'safety', label: 'Road safety hazard', icon: safetyIcon },
+  { id: 'accessibility', label: 'Blocked accessible ramp', icon: accessibilityIcon },
 ]
 
 /** A report is either waiting for repair or has been fixed. */
@@ -25,7 +33,7 @@ export function getCategory(id) {
     CATEGORIES.find((category) => category.id === id) ?? {
       id: 'other',
       label: 'Other problem',
-      emoji: '📍',
+      icon: otherIcon,
     }
   )
 }
