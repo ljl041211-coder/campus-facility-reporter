@@ -36,9 +36,12 @@ export default function App() {
     goBack = view.from === 'map' ? () => navigate('map', view.reportId) : () => navigate('list')
   }
 
+  // The two main scrolling screens get a large title; the others a compact bar.
+  const largeTitle = view.name === 'list' || view.name === 'new'
+
   return (
     <div className="app">
-      <header className="app-header">
+      <header className={largeTitle ? 'app-header app-header--large' : 'app-header'}>
         {goBack && (
           <button type="button" className="app-header__back" onClick={goBack} aria-label="Back">
             <svg
@@ -52,6 +55,7 @@ export default function App() {
             >
               <path d="M15 5l-7 7 7 7" />
             </svg>
+            Back
           </button>
         )}
         <h1 className="app-header__title">{TITLES[view.name]}</h1>

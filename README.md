@@ -22,6 +22,10 @@ COMP10013 Dynamic Web Technologies – Coursework 01 (2026/27).
 | Original cartoon icon for every category; open problems have an animated map marker | Done |
 | Extension: password-protected facilities staff mode | Planned – after the core is complete |
 
+## Design
+
+The interface follows iOS conventions so that it feels familiar on a phone: grouped white cards on a light grey background, a large page title, a translucent tab bar, a segmented control for filtering, and a blue tint colour for actions. The blue is slightly darker than the iOS system blue so that text reaches a 4.5:1 contrast ratio. The app uses the device's system font and its own icons; no Apple fonts or symbols are bundled. Because it is a web app, the same look is shown on Android.
+
 ## Tech stack
 
 - [React](https://react.dev/) with [Vite](https://vite.dev/) – UI components and development server
