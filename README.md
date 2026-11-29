@@ -18,7 +18,7 @@ COMP10013 Dynamic Web Technologies – Coursework 01 (2026/27).
 | Camera API: take a photo with the rear camera, preview, retake | Done |
 | Geolocation API: position and accuracy recorded automatically | Done |
 | Handling of denied permissions, timeouts, a missing camera, and failed saves or deletes | Done |
-| Installable PWA (manifest + service worker); opens and lists reports offline | Done – checked in Chrome, to be confirmed on a phone |
+| Installable PWA (manifest + service worker); opens and lists reports offline | Done – tested on a phone |
 | Campus map with a marker and popup for every report (Leaflet + OpenStreetMap) | Done |
 | Correct the position by dragging the marker, or tap the map when GPS is unavailable | Done |
 | Original cartoon icon for every category; open problems have an animated map marker | Done |
