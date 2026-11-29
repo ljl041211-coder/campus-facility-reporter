@@ -147,7 +147,7 @@ Reports and photos are stored in one IndexedDB database (`campusReporterDB`) in 
 
 `accuracy` is the GPS accuracy in metres. It is `null` when the user placed or moved the marker by hand, because that position did not come from the GPS.
 
-A report and its photo are created, updated and deleted inside one Dexie transaction, so a deleted report never leaves an orphan photo behind. The list only loads the small `reports` rows (with a 160 px thumbnail); the full-size photo is loaded when a single report is opened. See the comments in `src/db.js`.
+A report and its photo are created, updated and deleted inside one Dexie transaction, so a deleted report never leaves an orphan photo behind. If a report is deleted (for example in another tab) while it is being edited, saving the edit is rejected, so no photo can be stored without its report. The list only loads the small `reports` rows (with a 160 px thumbnail); the full-size photo is loaded when a single report is opened. See the comments in `src/db.js`.
 
 By default a browser treats website data as "best effort" and may clear it when the device runs low on space. After a report is saved, the app requests persistent storage through `navigator.storage.persist()` when supported. The browser decides whether to grant the request. Reports remain saved locally if persistence is unavailable or denied.
 

@@ -100,7 +100,14 @@ export async function updateReport(id, fields, newImage) {
   }
 
   return db.transaction('rw', db.reports, db.photos, async () => {
-    await db.reports.update(id, changes)
+    // update() returns how many reports it changed. updatedAt is always new, so 0
+    // means the report no longer exists (for example it was deleted in another
+    // tab while this form was open). Throwing cancels the whole transaction, so
+    // no photo is written without its report.
+    const updatedCount = await db.reports.update(id, changes)
+    if (updatedCount === 0) {
+      throw new Error('This report no longer exists.')
+    }
     if (newImage === null) {
       await db.photos.delete(id)
     } else if (newImage !== undefined) {
