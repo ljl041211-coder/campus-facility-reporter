@@ -4,6 +4,8 @@ A mobile Progressive Web App (PWA) for reporting damaged outdoor facilities on a
 
 COMP10013 Dynamic Web Technologies – Coursework 01 (2026/27).
 
+**Live app:** <https://campus-facility-reporter.vercel.app> – open it on a phone. The camera and location only work on HTTPS pages, which this address uses.
+
 ## Features
 
 | Feature | Status |
@@ -12,15 +14,15 @@ COMP10013 Dynamic Web Technologies – Coursework 01 (2026/27).
 | Read: report list with thumbnails and status filter, report details | Done |
 | Update: edit a report, retake or remove its photo, mark it as resolved or reopen it | Done |
 | Delete a report together with its photo, with a confirmation step | Done |
-| On-device storage that survives closing the app (IndexedDB via Dexie) | Done |
+| On-device storage that survives closing the app (IndexedDB via Dexie), with a request for persistent storage | Done |
 | Camera API: take a photo with the rear camera, preview, retake | Done |
 | Geolocation API: position and accuracy recorded automatically | Done |
-| Handling of denied permissions, timeouts and missing camera | Done |
-| Installable PWA (manifest + service worker) | Configured, to be tested on a phone |
+| Handling of denied permissions, timeouts, a missing camera, and failed saves or deletes | Done |
+| Installable PWA (manifest + service worker); opens and lists reports offline | Done – checked in Chrome, to be confirmed on a phone |
 | Campus map with a marker and popup for every report (Leaflet + OpenStreetMap) | Done |
 | Correct the position by dragging the marker, or tap the map when GPS is unavailable | Done |
 | Original cartoon icon for every category; open problems have an animated map marker | Done |
-| Extension: password-protected facilities staff mode | Planned – after the core is complete |
+| Extension: password-protected facilities staff mode | Not implemented – possible future work |
 
 ## Design
 
@@ -147,6 +149,8 @@ Reports and photos are stored in one IndexedDB database (`campusReporterDB`) in 
 
 A report and its photo are created, updated and deleted inside one Dexie transaction, so a deleted report never leaves an orphan photo behind. The list only loads the small `reports` rows (with a 160 px thumbnail); the full-size photo is loaded when a single report is opened. See the comments in `src/db.js`.
 
+By default a browser treats website data as "best effort" and may clear it when the device runs low on space. After a report is saved, the app requests persistent storage through `navigator.storage.persist()` when supported. The browser decides whether to grant the request. Reports remain saved locally if persistence is unavailable or denied.
+
 ## Known limitations
 
 - Reports are stored only on the device that created them. Nothing is sent to a server, so facilities staff cannot see them yet.
@@ -155,6 +159,8 @@ A report and its photo are created, updated and deleted inside one Dexie transac
 - The map background (tiles) is downloaded from OpenStreetMap and needs a network connection. Offline, the markers and the report list still work, but the map background stays grey.
 - The position marker can only be dragged with a finger or a mouse, not with the keyboard.
 - Clearing the browser's site data deletes all reports.
+- On an iPhone, Safari and the app added to the Home Screen keep separate data, so reports made in one do not appear in the other. Safari may also remove a website's data after seven days of browsing without visiting that website; WebKit does not expect this to happen to an app on the Home Screen, which counts only its own days of use.
+- The service worker downloads updates in the background. A newly deployed version may require a reload or reopening after its service worker update completes.
 
 ## References and acknowledgements
 

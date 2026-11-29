@@ -16,6 +16,23 @@ function makeThumbnail(image) {
   return image ? resizeImage(image, THUMBNAIL_SIZE, 0.7) : null
 }
 
+/**
+ * Asks the browser to keep this app's data permanently. Without this the data
+ * is "best effort": the browser may clear it when the device runs low on space.
+ * The browser decides (Chrome, for example, usually agrees once the app is
+ * installed). If it says no, or does not support the Storage API, the reports
+ * are still saved as before, only without that extra guarantee.
+ */
+async function requestPersistentStorage() {
+  try {
+    if (navigator.storage?.persist && !(await navigator.storage.persisted())) {
+      await navigator.storage.persist()
+    }
+  } catch {
+    // Nothing to do: the data stays saved in the normal way.
+  }
+}
+
 /* ---------- READ ---------- */
 
 /** All reports, newest first. */
@@ -46,7 +63,7 @@ export async function createReport(fields, image) {
   // as soon as the code waits for anything else).
   const thumbnail = await makeThumbnail(image)
 
-  return db.transaction('rw', db.reports, db.photos, async () => {
+  const newId = await db.transaction('rw', db.reports, db.photos, async () => {
     const now = Date.now()
     const id = await db.reports.add({
       ...fields,
@@ -60,6 +77,12 @@ export async function createReport(fields, image) {
     }
     return id
   })
+
+  // Asked after a report is saved, when there is data worth keeping. Not awaited,
+  // so the app moves on to the new report straight away.
+  requestPersistentStorage()
+
+  return newId
 }
 
 /* ---------- UPDATE ---------- */

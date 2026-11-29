@@ -562,6 +562,12 @@ textarea:focus {
   color: var(--color-text-muted);
 }
 
+/* Break a long word with no spaces, such as a pasted web address, so it cannot
+   make the page wider than the screen. */
+.detail-list dd {
+  overflow-wrap: anywhere;
+}
+
 .detail-list dd + dt {
   margin-top: var(--space-2);
   padding-top: var(--space-3);

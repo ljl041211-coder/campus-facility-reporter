@@ -17,8 +17,13 @@ export default function ReportDetailPage({ reportId, onEdit, onDeleted, onShowOn
   const photo = useLiveQuery(() => getPhoto(reportId), [reportId])
   const [confirmingDelete, setConfirmingDelete] = useState(false)
   const [deleting, setDeleting] = useState(false)
+  const [deleteError, setDeleteError] = useState(null)
 
-  if (report === undefined || deleting) {
+  if (deleting) {
+    return <p className="status-text">Deleting report…</p>
+  }
+
+  if (report === undefined) {
     return <p className="status-text">Loading report…</p>
   }
 
@@ -35,9 +40,17 @@ export default function ReportDetailPage({ reportId, onEdit, onDeleted, onShowOn
   }
 
   async function handleDelete() {
+    setConfirmingDelete(false)
+    setDeleteError(null)
     setDeleting(true)
-    await deleteReport(reportId)
-    onDeleted()
+    try {
+      await deleteReport(reportId)
+      onDeleted()
+    } catch {
+      // The report is still there, so show it again with a message.
+      setDeleting(false)
+      setDeleteError('The report could not be deleted. Please try again.')
+    }
   }
 
   return (
@@ -103,6 +116,12 @@ export default function ReportDetailPage({ reportId, onEdit, onDeleted, onShowOn
           </>
         )}
       </dl>
+
+      {deleteError && (
+        <p className="message message--error" role="alert">
+          {deleteError}
+        </p>
+      )}
 
       <div className="action-list">
         <button type="button" className="button button--primary" onClick={handleToggleStatus}>
